@@ -45,6 +45,7 @@
   .meta{font-size:.78rem;letter-spacing:.20em;text-transform:uppercase;color:var(--muted);margin-top:4px}
   .open{flex-shrink:0;font-size:.78rem;letter-spacing:.20em;text-transform:uppercase;font-weight:500;color:var(--gold);white-space:nowrap}
   .note{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem}
+  .partial{color:#9a3b22;font-weight:500}
   @media(max-width:520px){.date{font-size:1.35rem}.open{letter-spacing:.14em}}
   footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.08em}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -80,6 +81,8 @@
 <script>
 {
   const D = {"s": "FS87fLSCjhKHQ+7V9eEtmQ==", "i": "pVzhdbmea8f7J2pt", "c": "gDYhJArD/qMohj6tMEJP4wvKM+0ahaVnndN5OhfZdjSytckt/XQps1gbUc0dcuGNKAF3AkBqzfrCRG1ovpGzTI1eWAN4ze6pdMwLDNxWpectgeG2HeCvQwEQHKqY3ayZ05WNZMukXsXBWjDXWla5U8LrkwXZsPrKXEoiimAtX3cuX4WT5siD8lNbKFi1A9TodaFRt/mmMQNgvzt9pew8B7HSBLeNM7Iaj/u8SmlujG9ANLlxql3kW+IN5syBGnk0ziEFji/UBk4xnf7Yi/x4iEDpZScLcDn73NkU0rbJdJ8kuknxFFJ0CQ5KV9lqTRqw/3Fv1lRcMxCYKvg/xjgD1yGY7DJK8oz+9czyzu5ZyjBu8+3aqyOz/HY38JAVozEe6Zweij9k9q4rdfOKOIGvRRc+6I586nh74cWNR7nUu/JEUM9QttJxMJtLv/rk7xMeSJOkZxs+2BdiQxb9uQ/X6+bnCuCcrvUMafUAJeXSeEjOR0UI5NEW89qK/fz7wp545t7QhnO8MwZz36ceBwMUNrng81F3wrsii88fg/kdliRKbE7tg07VwnVammE4nGX9vj1vwnX5fmIx6WGEJpYrgMOytHZSsjuisWl/clJlVZ0z0zMkZuhvjDF8G6fHw7BkrvS5HoQSZ4RPjYb5mQnbDxJEfGdM9iKuiEItaTonDenfCryBWlKasN9LmkOF7ZfNFt+PE+5gWs1+gnnzFuJtu9r2AcaVx0NA+Brv2WOqNpjp2NfzI44fa8O7CV7SpdpS2++sa11ulc0lMF/pTFF2Dn5zeaZIq+qoBM0RqkvhCTJTIw6dotsMP2Ye6wgKBBK543ehI2H3B848o1jEyrrANFQ2DE6G3f/IE7O+pOWKjgYQkpeuhXYM4/HZYJTwZjcQDSYJGIzd4Nq3mI3boW36oUl22JJ15FmHqtRvKKNOAeVPH6zchK03Hb2BMBSot9RnZ0un7vu8+YWe32ORSpMQefSw3FKr7KTEvb2EjcSJGeD1PzkUH1eRgW2bVlJK6t4J/3UgbKCZrAU9FI/eww05iCkqqvspUQXnvF9fQhYuPcK/9pJQThVriR6q6qUGL5A0DVP8az9OCyK+v7IwNpjFoysrPVmsIjcUGhEIDiXbnsTP09QEzW/knjNmqXMjuVy6P2frhzY4BdEYrHX1NMfzJ4291iWQc+Q83AQNd3bHhS2S9Wn8NLlaRAdMqNs3OpIqRHJ60q01kkslcPLCn/UUsZ5nEVhBmX3X6ZxBeJjPxdEvy6NiIDivY1aABKvYCA9h3acuu8fvawQTyN50d6etM9PcG7pg+xsoSsq8QW35Kq5l17zkUj8RbVeanTNUk6LDSYysh3VLKkke5SoWzXhp9kQw0w==", "n": 310000};
+  // Nights still being finalized: first 16 hex of SHA-256(sheet id) -> label shown after unlock.
+  const S = {"a8eccb7582b1a011": "Partial"};
   const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const x = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = id => document.getElementById(id);
@@ -93,11 +96,13 @@
       const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(inp.value.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
       const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(D.s), iterations: D.n, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       const p = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(D.i) }, k, b(D.c))));
+      const tag = {};
+      for (const [, rows] of p.m) for (const [, , id] of rows) { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id)))].slice(0, 8).map(v => v.toString(16).padStart(2, '0')).join(''); if (S[h]) tag[id] = S[h]; }
       $('eb').textContent = p.e;
       $('ttl').textContent = p.t;
       $('sub').textContent = p.s;
       out.innerHTML = p.m.map(([m, rows]) => '<h2 class="month">' + x(m) + '</h2><ul>' + rows.map(([d, l, id]) =>
-        '<li><a class="night" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) + '/edit?usp=sharing"><div><div class="date">' + x(d) + '</div><div class="meta">' + x(l) + '</div></div><div class="open">' + x(p.o) + ' &rarr;</div></a></li>').join('') + '</ul>').join('') + '<p class="note">' + x(p.f) + '</p>';
+        '<li><a class="night" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) + '/edit?usp=sharing"><div><div class="date">' + x(d) + '</div><div class="meta">' + x(l) + (tag[id] ? ' &middot; <span class="partial">' + x(tag[id]) + '</span>' : '') + '</div></div><div class="open">' + x(p.o) + ' &rarr;</div></a></li>').join('') + '</ul>').join('') + '<p class="note">' + x(p.f) + '</p>';
       f.hidden = true;
       out.hidden = false;
       inp.value = '';
