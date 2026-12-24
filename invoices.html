@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Private — Vista Oceans</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{ --ink:#141310; --cream:#faf7f1; --gold:#b9904f; --line:rgba(20,19,16,.16); --muted:rgba(20,19,16,.60); color-scheme:light; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .bar{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block}
+  .brand span{font-family:'Italiana',serif;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero{padding:76px 0 8px;text-align:center}
+  .eyebrow{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  h1{font-family:'Italiana',serif;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+  .sub{max-width:480px;margin:20px auto 0;color:var(--muted);font-size:1.05rem}
+  .sub:empty{display:none}
+  .rule{margin-top:30px;border-top:1px solid var(--line)}
+  #lock{padding:40px 0 64px}
+  label{display:block;font-size:.78rem;letter-spacing:.20em;text-transform:uppercase;font-weight:500;margin-bottom:6px}
+  #pc{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font:inherit;font-size:16px;font-weight:300;color:var(--ink);border-radius:0;outline:none;transition:border-color .2s}
+  #pc:focus{border-color:var(--gold)}
+  #lock button{display:block;width:100%;margin:36px 0 0;background:var(--ink);color:var(--cream);border:0;padding:17px;font:inherit;font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+  #lock button:hover{background:#000}
+  #lock button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  #lock button:disabled{cursor:progress;opacity:.8}
+  #err{min-height:24px;margin-top:12px;text-align:center;color:#9a3b22;font-size:.95rem}
+  #list{padding:12px 0 64px}
+  .month{margin:44px 0 4px;font-size:.88rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+  ul{list-style:none}
+  a.night{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+  a.night:hover,a.night:focus-visible{background:rgba(185,144,79,.07);outline:none}
+  .date{font-family:'Italiana',serif;font-size:1.6rem;letter-spacing:.04em;line-height:1.2}
+  .meta{font-size:.78rem;letter-spacing:.20em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .open{flex-shrink:0;font-size:.78rem;letter-spacing:.20em;text-transform:uppercase;font-weight:500;color:var(--gold);white-space:nowrap}
+  .note{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem}
+  .partial{color:#9a3b22;font-weight:500}
+  @media(max-width:520px){.date{font-size:1.35rem}.open{letter-spacing:.14em}}
+  #drop{padding:40px 0 64px}
+  #drop[hidden],#lock[hidden],#done[hidden]{display:none}
+  .field{border:0;margin-bottom:34px}
+  legend{font-size:.78rem;letter-spacing:.20em;text-transform:uppercase;font-weight:500;margin-bottom:12px}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .who label{margin:0;position:relative;letter-spacing:.08em;text-transform:none;font-size:1.05rem;font-weight:400;cursor:pointer}
+  .who input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+  .who span{display:block;padding:14px;text-align:center;border:1px solid var(--line)}
+  .who input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .who input:focus-visible+span,.zone:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+  .zone{position:relative;display:block;margin:0;padding:44px 20px;border:1px dashed rgba(20,19,16,.4);text-align:center;letter-spacing:0;text-transform:none;font-size:1rem;font-weight:300;cursor:pointer}
+  .zone.over{border-color:var(--gold);background:rgba(185,144,79,.09)}
+  .zone b{display:block;font-family:'Italiana',serif;font-weight:400;font-size:1.6rem;line-height:1.3}
+  .zone small{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
+  .zone input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+  #files li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line)}
+  #files .n{overflow-wrap:anywhere;min-width:0}
+  #files .st{flex-shrink:0;color:var(--muted);font-size:.9rem}
+  #files button{background:none;border:0;font:inherit;font-size:.9rem;color:#9a3b22;cursor:pointer;padding:10px 4px;text-decoration:underline}
+  #note{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font:inherit;font-size:16px;color:var(--ink);border-radius:0;outline:none}
+  #note:focus{border-color:var(--gold)}
+  .go{display:block;width:100%;background:var(--ink);color:var(--cream);border:0;padding:17px;font:inherit;font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
+  .go:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .go:disabled{opacity:.7;cursor:progress}
+  #msg{min-height:24px;margin-top:12px;text-align:center;color:#9a3b22;font-size:.95rem}
+  #done{padding:40px 0 64px}
+  footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="assets/seal-round.png" alt="Vista Oceans seal" /><span>Vista Oceans</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" id="eb">Vista Oceans</p>
+    <h1 id="ttl">Private</h1>
+    <p class="sub" id="sub"></p>
+    <div class="rule"></div>
+  </section>
+
+  <form id="lock" autocomplete="off">
+    <label for="pc">Passcode</label>
+    <input id="pc" name="pc" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required />
+    <button type="submit">Unlock</button>
+    <div id="err" role="alert"></div>
+  </form>
+
+  <div id="app"></div>
+</main>
+
+<footer>© 2026 Vista Oceans LLC</footer>
+
+<script>
+{
+  const API = 'https://script.google.com/macros/s/AKfycbyimJAMIjxS5ntQ3roFtlIdI8cQK-7vQoA-RwInvM9XOG6NDS5q-R9PwHPUhgCIvPdcxg/exec';
+  const OK = ['pdf','jpg','jpeg','png','heic','doc','docx','xls','xlsx','csv'], MAX = 25 * 1024 * 1024;
+  const $ = id => document.getElementById(id);
+  const f = $('lock'), inp = $('pc'), err = $('err'), btn = f.querySelector('button'), app = $('app');
+  let pass = '', files = [], busy = false;
+  // Plain-text body keeps this a simple cross-site request; the passcode is checked by the receiver, never here.
+  const call = async o => (await fetch(API, { method: 'POST', body: JSON.stringify({ pass, ...o }) })).json();
+  const read = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = no; r.readAsDataURL(file); });
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Unlocking…';
+    try {
+      pass = inp.value.trim();
+      const r = await call({ action: 'check' });
+      if (r.ok) { inp.value = ''; f.hidden = true; open(); }
+      else { err.textContent = r.error === 'passcode' ? 'That passcode didn’t work. Try again.' : r.error === 'locked' ? 'Too many tries. Wait 15 minutes and try again.' : 'Something went wrong. Try again.'; inp.select(); }
+    } catch (z) { err.textContent = 'Couldn’t connect. Check your internet and try again.'; }
+    btn.disabled = false; btn.textContent = 'Unlock';
+  });
+
+  function open() {
+    $('ttl').textContent = 'Invoices';
+    $('sub').textContent = 'Drop invoices here and they go straight to Bennett.';
+    app.innerHTML = `<form id="drop">
+      <fieldset class="field"><legend>Who’s sending</legend><div class="who">
+        <label><input type="radio" name="who" value="Hugh"><span>Hugh</span></label>
+        <label><input type="radio" name="who" value="Tri"><span>Tri</span></label></div></fieldset>
+      <div class="field"><label class="zone" id="zone"><b>Drop invoices here</b>or tap to choose files<small>PDF, photo, Word or Excel, up to 25 MB each</small><input id="pick" type="file" multiple aria-label="Choose invoice files" accept="${OK.map(x => '.' + x).join(',')}"></label><ul id="files"></ul></div>
+      <div class="field"><label for="note">Note (optional)</label><input id="note" maxlength="1000" autocomplete="off"></div>
+      <button class="go" id="send">Send</button><div id="msg" role="alert"></div></form>
+      <div id="done" hidden><p class="sub" id="sent" role="status" style="margin-top:0;text-align:center;margin-bottom:36px"></p><button class="go" id="more" type="button">Send more</button></div>`;
+    const z = $('zone');
+    $('pick').addEventListener('change', e => { add(e.target.files); e.target.value = ''; });
+    ['dragenter', 'dragover'].forEach(t => z.addEventListener(t, e => { e.preventDefault(); z.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(t => z.addEventListener(t, e => { e.preventDefault(); z.classList.remove('over'); }));
+    z.addEventListener('drop', e => add(e.dataTransfer.files));
+    $('drop').addEventListener('submit', send);
+    $('more').addEventListener('click', () => { files = []; draw(); $('note').value = ''; $('done').hidden = true; $('drop').hidden = false; });
+  }
+  addEventListener('dragover', e => e.preventDefault());
+  addEventListener('drop', e => e.preventDefault());
+
+  function add(list) {
+    if (busy) return;
+    const bad = [];
+    for (const x of list) {
+      if (!OK.includes(x.name.split('.').pop().toLowerCase())) bad.push(x.name + ' isn’t a supported file type.');
+      else if (!x.size || x.size > MAX) bad.push(x.name + (x.size ? ' is over 25 MB.' : ' is empty.'));
+      else if (files.length >= 20) { bad.push('Send up to 20 files at a time.'); break; }
+      else files.push({ file: x, id: null, st: '' });
+    }
+    $('msg').textContent = bad.join(' ');
+    draw();
+  }
+  function draw() {
+    const ul = $('files'); ul.textContent = '';
+    files.forEach((x, i) => {
+      const li = document.createElement('li'), n = document.createElement('span'); n.className = 'n'; n.textContent = x.file.name; li.append(n);
+      if (x.st) { const s = document.createElement('span'); s.className = 'st'; s.textContent = x.st; li.append(s); }
+      else { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + x.file.name); b.onclick = () => { files.splice(i, 1); draw(); }; li.append(b); }
+      ul.append(li);
+    });
+  }
+  async function send(e) {
+    e.preventDefault();
+    if (busy) return;
+    const w = document.querySelector('[name=who]:checked'), msg = $('msg'), b = $('send');
+    msg.textContent = !w ? 'Choose who’s sending.' : !files.length ? 'Add at least one invoice.' : '';
+    if (msg.textContent) return;
+    busy = true; b.disabled = true; b.textContent = 'Sending…'; $('pick').disabled = true;
+    try {
+      for (const x of files) {
+        if (x.id) continue; // already uploaded on an earlier try
+        x.st = 'Sending…'; draw();
+        let r; try { r = await call({ action: 'upload', who: w.value, name: x.file.name, data: await read(x.file) }); } catch (q) { x.st = ''; throw q; }
+        if (!r.ok) { x.st = ''; throw r; }
+        x.id = r.id; x.st = 'Sent'; draw();
+      }
+      // Files are safe at this point; a failed alert is retried by pressing Send again.
+      const d = await call({ action: 'done', who: w.value, ids: files.map(x => x.id), note: $('note').value });
+      if (!d.ok) throw d;
+      $('sent').textContent = files.length === 1 ? 'Got it. Your invoice was sent to Bennett.' : 'Got it. Your ' + files.length + ' invoices were sent to Bennett.';
+      $('drop').hidden = true; $('done').hidden = false; $('more').focus();
+    } catch (q) { msg.textContent = 'Not everything went through. Press Send to try the rest again.'; draw(); }
+    busy = false; b.disabled = false; b.textContent = 'Send'; $('pick').disabled = false;
+  }
+}
+</script>
+</body>
+</html>
