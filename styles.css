@@ -420,3 +420,41 @@ p { margin-bottom: 1em; }
   .hero-content { padding-top: 7rem; }
   .sticky-cta { display: block; }
 }
+
+
+/* ---------- Vista Private Staff integration + responsive header fix ---------- */
+.panel-actions { display: flex; gap: .85rem; flex-wrap: wrap; }
+.panel-actions .btn-outline-light { width: auto; }
+
+/* Prevent 8-link nav from crowding logo on small laptops; use drawer below 1061px */
+@media (min-width: 1121px) {
+  .header-inner { gap: 1.5rem; }
+  .brand { flex-shrink: 0; }
+  .main-nav { gap: 1.2rem; flex-shrink: 0; }
+  .main-nav a { font-size: .9rem; white-space: nowrap; }
+  .nav-cta { padding: .55rem 1.05rem !important; font-size: .88rem !important; }
+  .brand-text { white-space: nowrap; }
+}
+@media (min-width: 1240px) {
+  .main-nav { gap: 1.65rem; }
+  .main-nav a { font-size: .95rem; }
+}
+@media (max-width: 1120px) {
+  .main-nav {
+    position: fixed; inset: 0 0 0 auto; width: min(80vw, 340px); z-index: 99;
+    background: var(--ink-2); flex-direction: column; align-items: flex-start;
+    padding: 5.5rem 2rem 2rem; gap: 1.25rem;
+    transform: translateX(100%); transition: transform 0.35s ease;
+    box-shadow: -20px 0 50px rgba(0,0,0,0.4); overflow-y: auto;
+  }
+  .main-nav.open { transform: none; }
+  .main-nav a { font-size: 1.08rem; white-space: nowrap; }
+  .nav-toggle { display: block; z-index: 100; position: relative; }
+  .nav-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity: 0; }
+  .nav-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+@media (max-width: 560px) {
+  .panel-actions .btn { width: 100%; text-align: center; }
+  #private-staff-panel .panel-actions { margin-top: .4rem; }
+}
