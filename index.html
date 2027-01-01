@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -392,18 +392,19 @@
         <div class="contact-copy">
           <p class="eyebrow reveal">Get in touch</p>
           <h2 class="reveal">Tell us about your business.</h2>
-          <p class="reveal">Fill out the form and we'll reply within one business day to schedule your free consultation.</p>
+          <p class="reveal">Fill out the form to prepare your message — press Send in your email app and we'll reply within one business day. Or email us directly anytime.</p>
           <ul class="contact-details reveal">
             <li><strong>Based in</strong>New York City &mdash; serving clients nationwide</li>
+            <li><strong>Email</strong><a href="mailto:bennett@genovesi.us">bennett@genovesi.us</a></li>
           </ul>
           <p class="confidential-note reveal">Everything you share is confidential. NDA available on request.</p>
         </div>
         <!--
-          CONTACT FORM: powered by Netlify Forms (free, no email address
-          in the page source). Submissions land in the Netlify dashboard;
-          email notifications are configured there, not in this file.
+          CONTACT FORM: opens a pre-addressed email to bennett@genovesi.us via
+          script.js (GitHub Pages has no form backend). Receipt shows Download
+          and Copy options so nothing is ever claimed sent until the user sends.
         -->
-        <form class="contact-form reveal" name="consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="contact-form reveal" id="consultationForm" name="consultation" method="POST">
           <input type="hidden" name="form-name" value="consultation" />
           <p style="display:none"><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <div class="form-row">
@@ -440,8 +441,22 @@
             <textarea id="fMsg" name="message" rows="5" required placeholder="Tell us about your venue and your biggest challenge or goal."></textarea>
           </div>
           <button type="submit" class="btn btn-dark btn-lg">Request My Free Consultation</button>
-          <p class="form-note">No spam, no pressure. We'll reply within one business day.</p>
+          <p class="form-note">Opens a pre-addressed email to bennett@genovesi.us — press Send in your mail app to deliver.</p>
         </form>
+        <div class="contact-form consult-receipt" id="consultationReceipt" hidden role="status" aria-live="polite">
+          <p class="consult-eyebrow">Draft prepared &mdash; not sent yet</p>
+          <h3>One tap left: press Send in your email app.</h3>
+          <p>We&rsquo;ve opened a message pre-addressed to <strong><a href="mailto:bennett@genovesi.us">bennett@genovesi.us</a></strong> with your details filled in. Nothing is sent until you press Send there. If your mail app didn&rsquo;t open, use a button below or paste your copy into Gmail or webmail.</p>
+          <div class="consult-actions">
+            <a class="btn btn-gold" id="consultMailtoBtn" href="mailto:bennett@genovesi.us">Open Email App Again</a>
+            <button type="button" class="btn btn-dark" id="consultDownloadBtn">Download a Copy</button>
+          </div>
+          <p class="form-note consult-links-row">
+            <button type="button" class="consult-link-btn" id="consultCopyBtn">Copy Request Text</button>
+            <span aria-hidden="true">&middot;</span>
+            <button type="button" class="consult-link-btn" id="consultEditBtn">Edit my message</button>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -476,6 +491,6 @@
   <!-- Sticky mobile CTA -->
   <a href="#contact" class="sticky-cta" id="stickyCta">Book a Free Consultation</a>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>

@@ -458,3 +458,16 @@ p { margin-bottom: 1em; }
   .panel-actions .btn { width: 100%; text-align: center; }
   #private-staff-panel .panel-actions { margin-top: .4rem; }
 }
+
+/* ---------- Consultation email fallback ---------- */
+[hidden] { display: none !important; }
+.consult-eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass-deep); font-weight: 700; margin: 0 0 0.5rem; }
+.consult-receipt h3 { font-family: 'Italiana', serif; font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.2; margin: 0 0 0.8rem; color: var(--ink); }
+.consult-receipt p { color: var(--stone); font-size: 0.95rem; line-height: 1.6; }
+.consult-receipt p a, .consult-receipt p strong a { color: var(--ink); font-weight: 600; }
+.consult-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.2rem; }
+.consult-actions .btn { margin-top: 0; padding: 0.85rem 1rem; font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.consult-links-row { display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.consult-link-btn { background: none; border: 0; padding: 0.2rem 0; font: inherit; font-size: 0.85rem; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.consult-link-btn:hover { color: var(--brass-deep); }
+@media (max-width: 640px) { .consult-actions { grid-template-columns: 1fr; } }

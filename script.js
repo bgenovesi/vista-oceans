@@ -67,17 +67,97 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* Preview hosts (e.g. *.pages.dev) have no form backend: acknowledge
-     gracefully instead of POSTing into the void. Production hosts with a
-     real backend (Netlify Forms) are untouched. */
-  if (/\.pages\.dev$/.test(window.location.hostname)) {
-    var previewForm = document.querySelector('form[name="consultation"]');
-    if (previewForm) {
-      previewForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        previewForm.innerHTML =
-          '<p class="form-note" style="font-size:1.1rem">Thanks — we\'ll reply within one business day.</p>';
-      });
-    }
+  /* Consultation form — GitHub Pages has no form backend (Netlify Forms only
+     process on Netlify infrastructure). Opens a pre-addressed email to the
+     owner and shows Download/Copy options. Set window.VO_CONSULT_MAIL_TO
+     before script.js to override the recipient address. */
+  var consultForm = document.getElementById("consultationForm");
+  var consultReceipt = document.getElementById("consultationReceipt");
+  if (consultForm && consultReceipt) {
+    var mailTo = window.VO_CONSULT_MAIL_TO || "bennett@genovesi.us";
+    var currentSummary = "";
+    var currentMailto = "";
+
+    var buildMailto = function (body) {
+      var subject = "Consultation request — Vista Oceans";
+      return "mailto:" + mailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    };
+
+    var downloadText = function (text) {
+      var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "vista-oceans-consultation-request.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    };
+
+    consultForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var botField = consultForm.querySelector('input[name="bot-field"]');
+      if (botField && botField.value) return;
+      if (!consultForm.checkValidity()) {
+        consultForm.reportValidity();
+        return;
+      }
+      var v = function (id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : "";
+      };
+      var lines = [
+        "VISTA OCEANS — CONSULTATION REQUEST",
+        "Prepared: " + new Date().toLocaleString(),
+        "",
+        "Name: " + v("fName"),
+        "Email: " + v("fEmail"),
+        "Phone: " + (v("fPhone") || "Not provided"),
+        "Business type: " + v("fType"),
+        "",
+        "Message:",
+        v("fMsg"),
+        "",
+        "Sent via pre-addressed email from vista.genovesi.us"
+      ];
+      currentSummary = lines.join("\n");
+      var shortBody = currentSummary.length > 2500 ? currentSummary.slice(0, 2500) : currentSummary;
+      currentMailto = buildMailto(shortBody);
+
+      var mailBtn = document.getElementById("consultMailtoBtn");
+      if (mailBtn) mailBtn.setAttribute("href", currentMailto);
+
+      consultForm.hidden = true;
+      consultReceipt.hidden = false;
+      consultReceipt.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.location.href = currentMailto;
+    });
+
+    var dlBtn = document.getElementById("consultDownloadBtn");
+    if (dlBtn) dlBtn.addEventListener("click", function () {
+      if (currentSummary) downloadText(currentSummary);
+    });
+
+    var copyBtn = document.getElementById("consultCopyBtn");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      if (!currentSummary) return;
+      var done = function () {
+        copyBtn.textContent = "Copied to Clipboard";
+        setTimeout(function () { copyBtn.textContent = "Copy Request Text"; }, 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentSummary).then(done, function () { downloadText(currentSummary); });
+      } else {
+        downloadText(currentSummary);
+      }
+    });
+
+    var editBtn = document.getElementById("consultEditBtn");
+    if (editBtn) editBtn.addEventListener("click", function () {
+      consultReceipt.hidden = true;
+      consultForm.hidden = false;
+      consultForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
   }
 })();
