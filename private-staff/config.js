@@ -7,7 +7,7 @@
 window.VISTA_PRIVATE_CONFIG = {
   intakeUrl: "",
   intakeMode: "iframe",
-  contactEmail: "",
+  contactEmail: "bennett@genovesi.us",
   vistaMainUrl: "https://vista.genovesi.us",
   vistaVenueJobsUrl: "https://vista.genovesi.us/employment.html"
 };
